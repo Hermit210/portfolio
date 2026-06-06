@@ -3,8 +3,18 @@
 import { motion } from 'framer-motion'
 import { Calendar, MapPin, ExternalLink } from 'lucide-react'
 
+interface Experience {
+  title: string
+  company: string
+  location: string
+  period: string
+  description: string
+  technologies: string[]
+  isCurrentlyLooking?: boolean
+}
+
 const Experience = () => {
-  const experiences = [
+  const experiences: Experience[] = [
     {
       title: "Blockchain Developer",
       company: "Independent",
