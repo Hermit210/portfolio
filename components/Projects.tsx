@@ -24,7 +24,7 @@ const Projects = () => {
     {
       title: "GLinkk",
       category: "Web3 Tools",
-      description: "Link-in-bio aggregator for Web3 builders. One link, all presence.",
+      description: "Send gold as easily as sending a link. Tiplink for gold + Wedding registries powered.",
       logo: "GL",
       logoBg: "bg-teal-600",
       github: "https://github.com/Hermit210/GLinkk",
