@@ -13,11 +13,10 @@ export default function Contact() {
   return (
     <Section id="contact" title="Contact">
       <p className="max-w-[36rem] leading-relaxed">
-        I’m open to conversations about Solana development, smart contract security and collaborations.
-        Email is the best way to reach me.
+        Open to collaborations. Email is best.
       </p>
 
-      <dl className="mt-8 space-y-2 text-[15px]">
+      <dl className="mt-5 space-y-1.5 text-[15px]">
         {channels.map((c) => (
           <div key={c.label} className="grid grid-cols-[6.5rem_1fr] sm:grid-cols-[9rem_1fr]">
             <dt className="text-muted">{c.label}</dt>

@@ -56,23 +56,23 @@ export const projects: Project[] = [
   {
     name: 'Bridge Radar',
     description:
-      'Real-time bridge-health intelligence for Solana. Tracks bridges with a Solana leg using five independent detectors — parity, outflow anomalies, signer changes, frontend drift and oracle staleness — with an on-chain oracle, public SDKs and alerts.',
-    stack: ['Rust', 'TypeScript', 'Anchor', 'PostgreSQL', 'TimescaleDB'],
+      'Real-time health monitoring for Solana bridges, with an on-chain oracle, SDKs and alerts.',
+    stack: ['Rust', 'Anchor', 'TypeScript'],
     github: 'https://github.com/Hermit210/Bridge-radar-',
     note: 'Open source',
   },
   {
     name: 'CuratorBond',
     description:
-      'A Uniswap v4 hook that holds liquidity curators accountable: curators post a bond, earn performance fees only when they beat a passive benchmark, and are slashed on negative alpha.',
-    stack: ['Solidity', 'Uniswap v4', 'TypeScript', 'React', 'Wagmi'],
+      'Uniswap v4 hook where curators post a bond, earn fees only when they outperform, and get slashed when they don’t.',
+    stack: ['Solidity', 'Uniswap v4', 'React'],
     github: 'https://github.com/Hermit210/CuratorBond',
     demo: 'https://curatorbond.vercel.app/',
   },
   {
     name: 'TimeVault',
     description:
-      'A non-custodial dead-man switch for Solana tokens. Owners check in periodically; if they go quiet past their timeout, only their chosen beneficiary can claim the assets.',
+      'Inheritance for Solana tokens: miss your check-in and your beneficiary can claim.',
     stack: ['Rust', 'Anchor', 'TypeScript'],
     github: 'https://github.com/Hermit210/time-vault-',
     note: 'Devnet · unaudited',
@@ -80,15 +80,15 @@ export const projects: Project[] = [
   {
     name: 'G-Link',
     description:
-      'Send gold as easily as sending a link. Shareable gold links and wedding blessing registries, built on the Oro GRAIL API.',
-    stack: ['Node.js', 'Express', 'JavaScript', 'Oro GRAIL API'],
+      'Send gold as a link, plus wedding gift registries. Built on Oro GRAIL.',
+    stack: ['Node.js', 'Express'],
     github: 'https://github.com/Hermit210/GLinkk',
   },
   {
     name: 'Xandeum pNode Analytics',
     description:
-      'A real-time dashboard for Xandeum pNodes on DevNet, built on public pRPC endpoints — node activity, version distribution and network health.',
-    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Recharts'],
+      'Live dashboard for Xandeum pNodes on DevNet.',
+    stack: ['Next.js', 'TypeScript'],
     github: 'https://github.com/Hermit210/Xandeum',
     demo: 'https://xandeuma.vercel.app/',
   },
@@ -96,18 +96,9 @@ export const projects: Project[] = [
 
 /** Areas of study. These are learning topics, not audit findings. */
 export const researchAreas = [
-  {
-    title: 'Solana programs',
-    topics: ['PDA derivation and seed validation', 'Account ownership and signer checks', 'Anchor constraints'],
-  },
-  {
-    title: 'EVM smart contracts',
-    topics: ['Reentrancy', 'Access control', 'Arithmetic and accounting errors', 'Flash-loan and oracle manipulation'],
-  },
-  {
-    title: 'Methodology',
-    topics: ['Invariant and fuzz testing', 'Manual review workflows', 'AI-assisted code review'],
-  },
+  { title: 'Solana', topics: ['PDA security', 'Account and signer checks'] },
+  { title: 'EVM', topics: ['Reentrancy', 'Access control', 'Accounting bugs', 'Flash loans'] },
+  { title: 'Methods', topics: ['Invariant testing', 'Manual review', 'AI-assisted review'] },
 ]
 
 export type ExperienceItem = {
@@ -120,37 +111,37 @@ export const experience: ExperienceItem[] = [
   {
     period: '2026',
     title: 'Solana Foundation India grant',
-    detail: 'Selected for a $5,000, 12-week grant to build Bridge Radar.',
+    detail: '$5,000, 12-week grant for Bridge Radar.',
   },
   {
     period: '2026',
     title: 'Solana Turbine',
-    detail: 'Completed Turbine, the Solana core builder program.',
+    detail: 'Completed the Solana core builder program.',
   },
   {
     period: '2025',
     title: 'Oro grant',
-    detail: 'Received a $500 grant from Oro for Bridge Radar.',
+    detail: '$500 grant for Bridge Radar.',
   },
   {
     period: '2025',
-    title: 'CoinDCX Maxis — content creator',
-    detail: 'Creating Web3 literacy content for Indian crypto audiences.',
+    title: 'CoinDCX Maxis creator',
+    detail: 'Web3 education content for Indian audiences.',
   },
   {
     period: '2024 — now',
     title: 'Independent blockchain developer',
-    detail: 'Building Solana programs and decentralized applications.',
+    detail: 'Solana programs and dApps.',
   },
   {
     period: '2024',
-    title: 'Amazon student internship program',
-    detail: 'Selected as a student for Amazon’s internship program in India.',
+    title: 'Amazon internship program',
+    detail: 'Selected for Amazon’s student program in India.',
   },
 ]
 
 export const community = [
-  'Organised MetaMask community events',
+  'MetaMask event organiser',
   'The Dojo Collective',
   'Dev3Pack',
   'Women in She-Fi',

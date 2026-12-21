@@ -2,7 +2,7 @@ import { site } from '@/lib/content'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-rule py-10 text-sm text-faint">
+    <footer className="border-t border-rule py-7 text-sm text-faint">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <p>
           © {new Date().getFullYear()} {site.name}
