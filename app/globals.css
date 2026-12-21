@@ -3,41 +3,81 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --bg: #fbfaf8;
+    --fg: #1a1a1a;
+    --muted: #6b6b6b;
+    --faint: #9a9a9a;
+    --rule: #e8e6e1;
+  }
+
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
-  
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   body {
-    @apply transition-colors duration-300;
+    background: var(--bg);
+    color: var(--fg);
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: #1a1a1a;
+    color: #fbfaf8;
+  }
+
+  /* Leave room for the sticky header when jumping to a section. */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
 @layer components {
-  .section-padding {
-    @apply px-4 sm:px-6 lg:px-8;
+  /* Text link with a quiet underline that darkens on hover. */
+  .link {
+    color: var(--fg);
+    text-decoration-line: underline;
+    text-decoration-color: #c9c6bf;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 150ms ease, color 150ms ease;
   }
-  
-  .container-max {
-    @apply max-w-7xl mx-auto;
+  .link:hover {
+    text-decoration-color: var(--fg);
   }
-  
-  .btn-primary {
-    @apply bg-gray-900 hover:bg-gray-800 text-white px-6 py-3 rounded-md font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 shadow-sm hover:shadow-md;
+
+  /* Secondary link: grey until hovered. */
+  .link-muted {
+    color: var(--muted);
+    transition: color 150ms ease;
   }
-  
-  .btn-secondary {
-    @apply border border-gray-300 text-gray-700 hover:bg-gray-50 hover:text-gray-900 px-6 py-3 rounded-md font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2;
+  .link-muted:hover {
+    color: var(--fg);
   }
-  
-  .dark .btn-secondary {
-    @apply border-gray-600 text-gray-300 hover:bg-gray-800 hover:text-white;
+
+  .text-muted {
+    color: var(--muted);
   }
-  
-  .card {
-    @apply bg-white dark:bg-gray-800 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 border border-gray-200 dark:border-gray-700;
+  .text-faint {
+    color: var(--faint);
   }
-  
-  .text-gradient {
-    @apply text-gray-900 dark:text-white;
+  .border-rule {
+    border-color: var(--rule);
   }
 }

@@ -1,25 +1,15 @@
 import { MetadataRoute } from 'next'
+import { site } from '@/lib/content'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: '[Your Name] - Portfolio',
-    short_name: '[Your Name]',
-    description: 'Professional portfolio of [Your Name] - Full Stack & Blockchain Developer',
+    name: `${site.name} — Portfolio`,
+    short_name: site.name,
+    description: site.description,
     start_url: '/',
     display: 'standalone',
-    background_color: '#ffffff',
-    theme_color: '#3b82f6',
-    icons: [
-      {
-        src: '/icon-192x192.png',
-        sizes: '192x192',
-        type: 'image/png',
-      },
-      {
-        src: '/icon-512x512.png',
-        sizes: '512x512',
-        type: 'image/png',
-      },
-    ],
+    background_color: '#fbfaf8',
+    theme_color: '#fbfaf8',
+    icons: [{ src: '/favicon.ico', sizes: 'any', type: 'image/x-icon' }],
   }
 }
