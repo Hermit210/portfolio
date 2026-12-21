@@ -3,29 +3,11 @@ import Section from '@/components/Section'
 import { links } from '@/lib/content'
 
 export default function Contact() {
-  const channels = [
-    { label: 'Email', value: links.email, href: `mailto:${links.email}` },
-    { label: 'GitHub', value: 'Hermit210', href: links.github },
-    { label: 'LinkedIn', value: 'salonikhan', href: links.linkedin },
-    { label: 'X', value: '@Saloniii0987', href: links.x },
-  ]
-
   return (
     <Section id="contact" title="Contact">
-      <p className="max-w-[36rem] leading-relaxed">
-        Open to collaborations. Email is best.
+      <p className="leading-relaxed">
+        Open to collaborations — <ExternalLink href={`mailto:${links.email}`}>{links.email}</ExternalLink>
       </p>
-
-      <dl className="mt-5 space-y-1.5 text-[15px]">
-        {channels.map((c) => (
-          <div key={c.label} className="grid grid-cols-[6.5rem_1fr] sm:grid-cols-[9rem_1fr]">
-            <dt className="text-muted">{c.label}</dt>
-            <dd className="min-w-0 break-words">
-              <ExternalLink href={c.href}>{c.value}</ExternalLink>
-            </dd>
-          </div>
-        ))}
-      </dl>
     </Section>
   )
 }

@@ -18,7 +18,7 @@ export default function Home() {
       </a>
       <div id="top" />
       <Navbar />
-      <div className="mx-auto max-w-[760px] px-5 sm:px-8">
+      <div className="mx-auto max-w-[820px] px-5 sm:px-8">
         <main id="main">
           <Hero />
           <About />
