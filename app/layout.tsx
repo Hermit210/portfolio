@@ -1,56 +1,54 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
-import { ThemeProvider } from '@/components/ThemeProvider'
+import { site } from '@/lib/content'
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = Inter({ subsets: ['latin'], display: 'swap' })
+
+const title = `${site.name} — ${site.role}`
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://yourportfolio.com'),
-  title: 'Saloni Khan - Full Stack & Blockchain Developer',
-  description: 'Aspiring Full Stack & Blockchain Developer. Passionate about building innovative web applications and exploring emerging technologies.',
-  keywords: 'Full Stack Developer, Blockchain, Web3, React, Next.js, Portfolio, Saloni Khan',
-  authors: [{ name: 'Saloni Khan' }],
+  metadataBase: new URL(site.url),
+  title,
+  description: site.description,
+  keywords: [
+    'Saloni Khan',
+    'Web3 security',
+    'smart contract security',
+    'Solana developer',
+    'Anchor',
+    'Rust',
+    'Solidity',
+    'Uniswap v4 hooks',
+    'blockchain developer',
+  ],
+  authors: [{ name: site.name, url: site.url }],
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'Saloni Khan - Full Stack & Blockchain Developer',
-    description: 'Aspiring Full Stack & Blockchain Developer passionate about building innovative web applications.',
-    url: 'https://yourportfolio.com',
-    siteName: 'Saloni Khan Portfolio',
-    images: [
-      {
-        url: '/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Saloni Khan Portfolio',
-      },
-    ],
+    title,
+    description: site.description,
+    url: site.url,
+    siteName: site.name,
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Saloni Khan - Full Stack & Blockchain Developer',
-    description: 'Aspiring Full Stack & Blockchain Developer passionate about building innovative web applications.',
-    images: ['/og-image.jpg'],
+    card: 'summary',
+    title,
+    description: site.description,
+    creator: '@Saloniii0987',
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export const viewport: Viewport = {
+  themeColor: '#fbfaf8',
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
-        <ThemeProvider>
-          {children}
-        </ThemeProvider>
-      </body>
+    <html lang="en">
+      <body className={`${inter.className} text-base`}>{children}</body>
     </html>
   )
 }

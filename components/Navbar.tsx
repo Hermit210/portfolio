@@ -1,82 +1,35 @@
-'use client'
+import { links, navItems, site } from '@/lib/content'
 
-import { motion } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
-import { useState } from 'react'
-
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false)
-
-  const navLinks = [
-    { label: 'Home', href: '#home' },
-    { label: 'Highlights', href: '#highlights' },
-    { label: 'Projects', href: '#projects' },
-  ]
-
+export default function Navbar() {
   return (
-    <motion.nav 
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6 }}
-      className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-gray-900"
-    >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <motion.a 
-            href="#"
-            className="text-xl font-bold text-white"
-            whileHover={{ scale: 1.05 }}
-          >
-            SK
-          </motion.a>
+    <header className="sticky top-0 z-40 border-b border-rule bg-[var(--bg)]/90 backdrop-blur supports-[backdrop-filter]:bg-[var(--bg)]/80">
+      <div className="mx-auto flex max-w-[760px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-4 sm:px-8">
+        <a href="#top" className="text-[15px] font-medium tracking-tight text-[var(--fg)]">
+          {site.name}
+        </a>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <motion.a
-                key={link.label}
-                href={link.href}
-                className="text-gray-400 hover:text-white transition-colors"
-                whileHover={{ scale: 1.05 }}
-              >
-                {link.label}
-              </motion.a>
+        <nav aria-label="Primary" className="w-full sm:w-auto">
+          <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm sm:gap-x-5">
+            {navItems.map((item) => (
+              <li key={item.href}>
+                <a href={item.href} className="link-muted inline-block py-1">
+                  {item.label}
+                </a>
+              </li>
             ))}
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button 
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-gray-400 hover:text-white"
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-
-        {/* Mobile Menu */}
-        <motion.div
-          initial={{ height: 0, opacity: 0 }}
-          animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
-          transition={{ duration: 0.3 }}
-          className="md:hidden overflow-hidden"
-        >
-          <div className="flex flex-col gap-4 pb-4">
-            {navLinks.map((link) => (
+            <li className="sm:ml-1 sm:border-l sm:border-rule sm:pl-5">
               <a
-                key={link.label}
-                href={link.href}
-                className="text-gray-400 hover:text-white transition-colors"
-                onClick={() => setIsOpen(false)}
+                href={links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-muted inline-block py-1"
               >
-                {link.label}
+                GitHub<span aria-hidden="true"> ↗</span>
               </a>
-            ))}
-          </div>
-        </motion.div>
+            </li>
+          </ul>
+        </nav>
       </div>
-    </motion.nav>
+    </header>
   )
 }
-
-export default Navbar

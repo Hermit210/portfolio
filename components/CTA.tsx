@@ -28,8 +28,8 @@ const CTA = () => {
           </h2>
           
           <p className="text-xl md:text-2xl text-gray-300 mb-8 leading-relaxed">
-            I'm actively seeking internship opportunities and exciting projects. 
-            Let's connect and create something impactful!
+            I&apos;m actively seeking internship opportunities and exciting projects. 
+            Let&apos;s connect and create something impactful!
           </p>
 
           <div className="flex justify-center items-center mb-12">
@@ -44,7 +44,7 @@ const CTA = () => {
               whileTap={{ scale: 0.95 }}
             >
               <MessageCircle size={24} />
-              Let's Talk
+              Let&apos;s Talk
               <ArrowRight size={20} />
             </motion.a>
           </div>
