@@ -10,7 +10,7 @@ export default function Hero() {
       <p className="mt-1 text-muted">
         {site.role} · {site.location}
       </p>
-      <p className="mt-4 leading-relaxed">I build on Solana and study smart contract security.</p>
+      <p className="mt-4 leading-relaxed">I build full-stack dApps across Solana and EVM chains, and study smart contract security.</p>
       <p className="mt-1 text-[15px] text-muted">{stack.join(' · ')}</p>
       <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[15px]">
         <ExternalLink href={`mailto:${links.email}`}>Email</ExternalLink>
