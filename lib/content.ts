@@ -9,9 +9,9 @@
 export const site = {
   name: 'Saloni Khan',
   url: 'https://salonicom.vercel.app',
-  role: 'Developer & Web3 security researcher',
+  role: 'Full-stack dApp & blockchain developer',
   description:
-    'Saloni Khan is a developer and independent Web3 security researcher working on Solana, EVM smart contracts and full-stack applications.',
+    'Saloni Khan is a full-stack dApp and blockchain developer building on Solana and EVM chains, with a focus on smart contract security.',
   location: 'Gujarat, India',
 }
 
@@ -30,7 +30,7 @@ export const navItems = [
   { label: 'Contact', href: '#contact' },
 ]
 
-export const stack = ['Rust', 'Anchor', 'Solidity', 'TypeScript', 'React', 'Next.js']
+export const stack = ['Solidity', 'Rust', 'Anchor', 'TypeScript', 'React', 'Next.js', 'Node.js']
 
 export type Project = {
   name: string
@@ -86,7 +86,7 @@ export const experience: TimelineItem[] = [
     detail: 'Singapore',
     href: 'https://www.sgpbusiness.com/company/Bagaria-Pte-Ltd',
   },
-  { period: '2024 – now', title: 'Independent developer', detail: 'Solana programs and dApps' },
+  { period: '2024 – now', title: 'Independent developer', detail: 'Multi-chain dApps' },
 ]
 
 export const achievements: TimelineItem[] = [
