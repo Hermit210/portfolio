@@ -1,11 +1,11 @@
 import ExternalLink from '@/components/ExternalLink'
 import Section from '@/components/Section'
-import { links, projects } from '@/lib/content'
+import { projects } from '@/lib/content'
 
 export default function Projects() {
   return (
     <Section id="projects" title="Projects">
-      <ul className="space-y-3">
+      <ul className="space-y-1.5">
         {projects.map((project) => (
           <li key={project.name} className="leading-relaxed">
             <ExternalLink href={project.demo ?? project.github} className="link font-medium">
@@ -29,9 +29,6 @@ export default function Projects() {
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-[15px] text-muted">
-        More on <ExternalLink href={links.github}>GitHub</ExternalLink>.
-      </p>
     </Section>
   )
 }

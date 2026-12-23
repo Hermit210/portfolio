@@ -5,7 +5,7 @@ import { experience } from '@/lib/content'
 export default function Experience() {
   return (
     <Section id="experience" title="Experience">
-      <Timeline items={experience} />
+      <Timeline items={experience} wide />
     </Section>
   )
 }
