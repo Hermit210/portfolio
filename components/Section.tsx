@@ -6,15 +6,19 @@ type SectionProps = {
   children: ReactNode
 }
 
-/** A page section: small heading above the content, hairline rule on top. */
+/** A compact section: label in a left column on wider screens, content on the right. */
 export default function Section({ id, title, children }: SectionProps) {
   const headingId = `${id}-heading`
   return (
-    <section id={id} aria-labelledby={headingId} className="border-t border-rule py-14 sm:py-16">
-      <h2 id={headingId} className="mb-8 text-sm font-medium text-muted">
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className="grid gap-2 border-t border-rule py-6 sm:grid-cols-[8rem_1fr] sm:gap-6"
+    >
+      <h2 id={headingId} className="text-sm font-medium text-muted sm:pt-0.5">
         {title}
       </h2>
-      {children}
+      <div className="min-w-0">{children}</div>
     </section>
   )
 }
