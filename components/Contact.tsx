@@ -12,8 +12,7 @@ const channels = [
 export default function Contact() {
   return (
     <Section id="contact" title="Contact">
-      <p className="leading-relaxed">Open to collaborations. Reach me on any of these:</p>
-      <ul className="mt-2 space-y-1 text-[15px]">
+      <ul className="space-y-1 text-[15px]">
         {channels.map((c) => (
           <li key={c.label} className="grid grid-cols-[5.5rem_1fr] gap-2">
             <span className="text-muted">{c.label}</span>
