@@ -17,8 +17,10 @@ export const metadata: Metadata = {
     'smart contract security',
     'Full-stack developer',
     'dApp developer',
-    'Solana developer',
+    'multi-chain developer',
+    'Ethereum developer',
     'EVM developer',
+    'Solana developer',
     'Anchor',
     'Rust',
     'Solidity',
@@ -45,13 +47,13 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#fbfaf8',
+  themeColor: '#f5f7fb',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${inter.className} text-base`}>{children}</body>
+      <body className={`${inter.className} text-[17px]`}>{children}</body>
     </html>
   )
 }

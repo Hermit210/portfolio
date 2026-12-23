@@ -5,7 +5,7 @@ export default function Research() {
   return (
     <Section id="research" title="Research">
       <p className="leading-relaxed">
-        Learning smart contract security: {researchTopics.join(', ')}.
+        I’m studying smart contract security: {researchTopics.join(', ').replace(/, ([^,]*)$/, ' and $1')}.
       </p>
     </Section>
   )

@@ -3,29 +3,41 @@ import type { TimelineItem } from '@/lib/content'
 
 type TimelineProps = {
   items: TimelineItem[]
-  /** Width of the period column on wider screens. */
+  /** Use a wider period column, for date ranges. */
   wide?: boolean
 }
 
-/** One line per entry: period, then title and a short detail. */
-export default function Timeline({ items, wide = false }: TimelineProps) {
-  const cols = wide ? 'grid-cols-1 sm:grid-cols-[10rem_1fr]' : 'grid-cols-[2.75rem_1fr] sm:grid-cols-[3rem_1fr]'
+function Sentence({ item }: { item: TimelineItem }) {
+  const i = item.text.indexOf(item.highlight)
+  if (i === -1) return <>{item.text}</>
+  const strong = item.href ? (
+    <ExternalLink href={item.href} className="link font-medium">
+      {item.highlight}
+    </ExternalLink>
+  ) : (
+    <span className="font-medium">{item.highlight}</span>
+  )
   return (
-    <ul className={wide ? 'space-y-2 sm:space-y-1' : 'space-y-1'}>
+    <>
+      {item.text.slice(0, i)}
+      {strong}
+      {item.text.slice(i + item.highlight.length)}
+    </>
+  )
+}
+
+/** One short sentence per entry, with an optional period on the left. */
+export default function Timeline({ items, wide = false }: TimelineProps) {
+  const cols = wide ? 'grid-cols-1 sm:grid-cols-[10.5rem_1fr]' : 'grid-cols-[3rem_1fr] sm:grid-cols-[3.5rem_1fr]'
+  return (
+    <ul className={wide ? 'space-y-2 sm:space-y-1.5' : 'space-y-1.5'}>
       {items.map((item) => (
-        <li key={item.title} className={`grid gap-x-3 leading-relaxed ${cols}`}>
-          <span className="text-sm tabular-nums text-faint sm:whitespace-nowrap sm:leading-relaxed">
+        <li key={item.text} className={`grid gap-x-3 leading-relaxed ${cols}`}>
+          <span className="text-[15px] tabular-nums text-faint sm:whitespace-nowrap sm:leading-relaxed">
             {item.period ?? ''}
           </span>
-          <span>
-            {item.href ? (
-              <ExternalLink href={item.href} className="link font-medium">
-                {item.title}
-              </ExternalLink>
-            ) : (
-              <span className="font-medium">{item.title}</span>
-            )}
-            {item.detail && <span className="text-muted"> · {item.detail}</span>}
+          <span className="text-muted [&_.font-medium]:text-[var(--fg)]">
+            <Sentence item={item} />
           </span>
         </li>
       ))}

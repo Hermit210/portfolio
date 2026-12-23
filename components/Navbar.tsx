@@ -3,7 +3,7 @@ import { links, navItems, site } from '@/lib/content'
 export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-rule bg-[var(--bg)]/90 backdrop-blur supports-[backdrop-filter]:bg-[var(--bg)]/80">
-      <div className="mx-auto flex max-w-[820px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-5 sm:px-8">
+      <div className="mx-auto flex max-w-[920px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-5 sm:px-8">
         <a href="#top" className="text-[15px] font-medium tracking-tight text-[var(--fg)]">
           {site.name}
         </a>
